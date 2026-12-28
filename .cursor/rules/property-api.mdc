@@ -1,0 +1,12 @@
+---
+description: Laravel property API conventions for this assessment
+globs: laravel/**/*
+alwaysApply: false
+---
+
+Follow `AGENTS.md` and `.cursor/skills/property-api-engineer/SKILL.md`.
+
+- JSON success: `{ "data": ... }`. Missing property: `404` + `Property not found.`
+- Writes: form requests only; status ∈ {available, reserved, sold}; price nullable, ≥ 0, two decimals; label unique per project.
+- Do not add auth, pagination, status filters, or tables beyond `projects` / `properties` unless the brief changes.
+- After behaviour changes: `php artisan test` in `laravel/`; update README curl examples; log AI help in `part_d/AI_DISCLOSURE.md`.

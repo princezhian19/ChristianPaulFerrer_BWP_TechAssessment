@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineer &mdash; Technical Assessment (Take-Home)</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #222;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 20mm 18mm;
+    background: #fff;
+  }
+  h1 { font-size: 18pt; color: #1a3a5c; margin-bottom: 6px; }
+  .sub { color: #555; font-size: 11pt; margin-bottom: 18px; }
+  h2 {
+    font-size: 12pt;
+    color: #1a3a5c;
+    margin: 22px 0 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #cdd8e4;
+  }
+  h3 { font-size: 10.5pt; color: #333; margin: 12px 0 6px 0; }
+  p, li { margin-bottom: 8px; }
+  ul, ol { margin: 6px 0 10px 22px; }
+  .box {
+    background: #f4f7fa;
+    border: 1px solid #c5d3e0;
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .warn {
+    background: #fff8e6;
+    border-left: 4px solid #c5a000;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 10pt;
+  }
+  .info {
+    background: #eef5fb;
+    border-left: 4px solid #1a3a5c;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 10pt;
+  }
+  pre, code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+  pre {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 12px 14px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 10px 0;
+    white-space: pre;
+  }
+  table.spec { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 10pt; }
+  table.spec th, table.spec td { border: 1px solid #bbb; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.spec th { background: #1a3a5c; color: #fff; }
+  .part-label { font-weight: 700; color: #1a3a5c; }
+  footer { margin-top: 28px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 9pt; color: #888; }
+</style>
+</head>
+<body>
+
+<h1>Software Engineer &mdash; Technical Assessment</h1>
+<p class="sub">Take-home exercise &bull; Blue Wealth Property &bull; November 2026 &bull; Version 2 &bull; Confidential</p>
+
+<div class="warn">
+  <strong>Time budget:</strong> Aim for roughly <strong>3&ndash;4 hours</strong> total. If you run over, submit what you have and note what you would do next.<br>
+  <strong>Deadline:</strong> Complete and return by the date agreed with HR (typically within <strong>3&ndash;5 business days</strong> of receiving this pack).<br>
+  <strong>Honesty:</strong> This is an individual assessment. Another person must not write your submission.
+</div>
+
+<div class="info">
+  <strong>AI-assisted coding (permitted with disclosure):</strong> You may use documentation, search engines, and AI coding assistants (for example Cursor, Claude Code, OpenAI Codex, GitHub Copilot, or ChatGPT).<br>
+  You <strong>must</strong> disclose which tools you used and on which parts (see Part D).<br>
+  You must be able to <strong>explain, verify, and defend</strong> every change you submit. Blindly pasting AI output without review is not acceptable.<br>
+  Do <strong>not</strong> send real company credentials, production data, or confidential Blue Wealth material to public or unapproved AI services. All data in this pack is fictional and fine to use with AI tools.
+</div>
+
+<h2>Overview</h2>
+<p>You will complete <strong>four parts</strong>. Each part is independent; you may order them as you prefer.</p>
+<table class="spec">
+  <thead>
+    <tr><th>Part</th><th>Topic</th><th>Approx. time</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>A</strong></td><td>Laravel REST API (Property + Project)</td><td>~60&ndash;75 min</td></tr>
+    <tr><td><strong>B</strong></td><td>Legacy PHP review (identify, fix, explain)</td><td>~30 min</td></tr>
+    <tr><td><strong>C</strong></td><td>Written scenarios: collaboration, conflict, client requirements</td><td>~30&ndash;40 min</td></tr>
+    <tr><td><strong>D</strong></td><td>AI workflow (SPEC + disclosure) + short UI/UX prompt</td><td>~30&ndash;40 min</td></tr>
+  </tbody>
+</table>
+
+<h2>Pack contents (from HR)</h2>
+<p>Your pack should include at least: this brief (<code>BWP_Software_Engineer_Technical_Assessment_Candidate_Exam.html</code>) and <code>BWP_Tech_Assessment_Part_A_Reference_Seeder.php (If you received a txt file, please convert it to a php file)</code>.</p>
+
+<h2>Suggested submission layout (ZIP or Git repo)</h2>
+<p>Use this layout so reviewers can find each part quickly. Part A lives under <code>laravel/</code>; other parts sit beside it at the repository root. If you run out of time, you can just submit the Laravel project and README.md</p>
+<div class="box">
+  <pre>YourName_BWP_TechAssessment/
+    ├── SPEC.md                 ← mandatory
+    ├── AI_DISCLOSURE.md        ← mandatory (or a clear section in root README.md)
+    ├── ux_improvements.md      ← mandatory
+    └── AGENTS.md               ← optional (or .cursor/rules/…)</pre>
+  <p>State in <code>README.md</code> that reviewers should <code>cd laravel</code> before <code>composer install</code>, <code>php artisan migrate</code>, <code>php artisan db:seed</code>, and <code>php artisan serve</code>. If you use different paths, document them clearly. If you prefer a different file name or format for your Part C answers, say so in your README.</p>
+</div>
+
+<h2>Part A &mdash; Laravel REST API</h2>
+<p><span class="part-label">Goal:</span> Build a minimal JSON API for a <strong>Property</strong> resource related to a <strong>Project</strong>, with validation and basic error handling.</p>
+
+<h3>Domain context (read this first)</h3>
+<p>In property development, a <strong>project</strong> is usually a whole development or estate (one marketed site with a name and code). A <strong>property</strong> in this assessment means a sellable item inside that project&mdash;for example a unit, apartment, lot, or villa&mdash;identified by a <strong>label</strong> (such as &ldquo;Apt 101&rdquo; or &ldquo;Lot 7&rdquo;) and a <strong>status</strong> such as available, reserved, or sold.</p>
+<p><strong>Part A</strong> deliberately uses only two tables&mdash;<code>projects</code> and <code>properties</code>&mdash;so you can focus on Laravel, relationships, and REST basics without extra domain tables.</p>
+<p><span class="part-label">Required reference seed (Part A):</span> You <strong>must</strong> seed your database using the <strong>exact</strong> records defined in <code>BWP_Tech_Assessment_Part_A_Reference_Seeder.php</code>: two projects (<code>SUNSET</code>, <code>RIDGE</code>) and five properties with the labels, statuses, and prices in that file. Copy that file into your app (for example <code>database/seeders/BwpAssessmentReferenceSeeder.php</code>), fix namespaces and <code>use</code> statements to match your models, register it from <code>DatabaseSeeder</code>, and run <code>php artisan db:seed</code>. You may refactor method names, but the persisted data must match.</p>
+
+<h3>Requirements</h3>
+<ul>
+  <li>Use <strong>Laravel 10+</strong> (Laravel 11 or 12 is fine). PHP 8.1+.</li>
+  <li>Provide <code>projects</code> and <code>properties</code> tables via migrations.</li>
+  <li><strong>Project</strong> fields (minimum): <code>id</code>, <code>name</code> (string, required), <code>code</code> (string, unique, optional but recommended).</li>
+  <li><strong>Property</strong> fields (minimum): <code>id</code>, <code>project_id</code> (foreign key), <code>label</code> (string, e.g. unit or lot label), <code>status</code> (string or enum: e.g. <code>available</code>, <code>reserved</code>, <code>sold</code>), <code>price</code> (decimal, nullable ok), <code>timestamps</code>.</li>
+  <li><strong>Relationship:</strong> A Property <strong>belongs to</strong> a Project; a Project <strong>has many</strong> Properties.</li>
+  <li><strong>API routes</strong> (JSON only; no Blade UI required):
+    <ul>
+      <li><code>GET /api/projects</code> &mdash; list projects (optional: include property count).</li>
+      <li><code>GET /api/properties</code> &mdash; list properties; support optional query filter <code>?project_id=</code>.</li>
+      <li><code>GET /api/properties/{id}</code> &mdash; single property with project loaded.</li>
+      <li><code>POST /api/properties</code> &mdash; create (validate input; return 422 with errors on failure).</li>
+      <li><code>PUT</code> or <code>PATCH /api/properties/{id}</code> &mdash; update.</li>
+      <li><code>DELETE /api/properties/{id}</code> &mdash; delete.</li>
+    </ul>
+  </li>
+  <li>Use <strong>Eloquent</strong> models, <strong>Form Request</strong> or inline validation in controller&mdash;your choice, but validation must be explicit.</li>
+  <li>Return consistent JSON shapes (e.g. <code>{"data": ...}</code> or similar) and appropriate HTTP status codes (404 when missing, etc.).</li>
+  <li>Include a <strong>database seeder</strong> that loads the <strong>required reference data</strong> above (exactly 2 projects and 5 properties as specified).</li>
+  <li>Include a short <code>README.md</code> in your submission: PHP/Laravel version, how to run migrations/seed, how to start the app (e.g. <code>php artisan serve</code>), the API base URL you used, and <strong>how a reviewer can verify each endpoint</strong>. At minimum: one <code>curl</code> example for a read (GET) and one for a write (POST or PATCH/PUT). You may add optional extras such as a Postman/Insomnia export or a short <code>docs/api.md</code>&mdash;not required, but welcome if it makes verification faster.</li>
+  <li>If you use AI assistance on Part A, list it in Part D&rsquo;s <code>AI_DISCLOSURE.md</code>. You remain responsible for correctness, security, and maintainability.</li>
+</ul>
+
+<h3>Deliverables (Part A)</h3>
+<ul>
+  <li>Source code (migrations, models, controllers/routes, seeders)&mdash;including your integrated reference seeder that reproduces the pack data.</li>
+  <li><code>README.md</code> as above.</li>
+</ul>
+
+<h2>Part B &mdash; Legacy code review</h2>
+<p><span class="part-label">Context:</span> The snippet below is written in a <strong>CodeIgniter 2&ndash;style</strong> pattern (simplified). It is <strong>not</strong> production code from our systems, but it resembles patterns you may see in older PHP applications.</p>
+<p><span class="part-label">Your tasks:</span></p>
+<ol>
+  <li><strong>Identify</strong> all issues you can find: security, correctness, performance, maintainability, and PHP best practices.</li>
+  <li><strong>Fix</strong> the code (you may rewrite the method cleanly). You do not need a full CI app&mdash;a single PHP file or a refactored function with comments is fine, as long as the intent is clear.</li>
+  <li><strong>Explain</strong> briefly (bullet list is ok): for each significant issue, what was wrong and how your fix addresses it.</li>
+</ol>
+
+<h3>Snippet to review</h3>
+<pre><code>&lt;?php
+/**
+ * Simplified controller-style example for assessment only.
+ * Assume: $this->db is a DB driver with query(), row(), result() similar to CI2.
+ */
+class Assessment_properties extends CI_Controller {
+
+    public function list_for_partner()
+    {
+        $partner_id = $_GET['partner_id'];
+        $search = $_GET['q'];
+
+        // Load every property then filter in PHP (dataset is "small")
+        $sql = "SELECT * FROM properties WHERE deleted = 0";
+        $all = $this->db->query($sql)->result();
+
+        $out = array();
+        foreach ($all as $row) {
+            $p = $this->db->query("SELECT * FROM projects WHERE id = " . $row->project_id)->row();
+            if ($p &amp;&amp; stripos($row->label, $search) !== false) {
+                if ($row->partner_id == $partner_id) {
+                    $out[] = $row;
+                }
+            }
+        }
+
+        // Log who asked (debug)
+        error_log("Partner list: " . print_r($_GET, true));
+
+        header('Content-Type: text/html');
+        echo "&lt;h1&gt;Properties for partner " . $partner_id . "&lt;/h1&gt;&lt;ul&gt;";
+        foreach ($out as $r) {
+            echo "&lt;li&gt;" . $r->label . " &amp;mdash; " . $p->name . "&lt;/li&gt;";
+        }
+        echo "&lt;/ul&gt;";
+    }
+
+    public function quick_update_status()
+    {
+        $id = $_POST['id'];
+        $status = $_POST['status'];
+        $this->db->query(
+            "UPDATE properties SET status = '" . $status . "' WHERE id = " . $id
+        );
+        echo json_encode(array('ok' =&gt; true));
+    }
+}
+</code></pre>
+
+<h3>Deliverables (Part B)</h3>
+<ul>
+  <li>Written list of issues + your fixed code + short explanations (Markdown or PDF is fine).</li>
+</ul>
+
+<h2>Part C &mdash; Written scenarios</h2>
+<p><span class="part-label">Goal:</span> Show how you work with colleagues, handle disagreement, and turn an unclear client request into a workable plan. This part has no code to run. It is judged on reasoning, communication, and realistic practice.</p>
+
+<div class="info">
+  <strong>Format:</strong> Write your answers in <code>part_c/written_answers.md</code> (Markdown or PDF is fine). Use the headings <code>Q1</code>, <code>Q2</code>, and <code>Q3</code>.<br>
+  <strong>Length:</strong> Q1 and Q2 about 150&ndash;300 words each. Q3 about 300&ndash;500 words. Short bullet lists, a numbered plan, or a simple sketch are welcome.<br>
+  Write in your own words. If you used AI to draft or polish any answer, record it in <code>AI_DISCLOSURE.md</code> (see Part D) and be ready to explain your answers in the interview.
+</div>
+
+<h3>Q1 &mdash; Working with a more experienced colleague (collaboration)</h3>
+<p>How would you approach working with a colleague who has more experience than you, especially when you need to share ideas or suggest improvements to their work?</p>
+
+<h3>Q2 &mdash; Disagreeing with a more senior colleague (conflict handling)</h3>
+<p>How would you handle a situation where a more senior colleague disagrees with your technical suggestion, even though you believe your approach is better?</p>
+
+<h3>Q3 &mdash; A client with no clear requirements (requirements, design, and delivery)</h3>
+<p>Imagine a client approaches you wanting a new system but has no clear requirements or understanding of what they actually need. How would you approach the process of gathering requirements, designing, and developing a system that addresses their business needs?</p>
+
+<h2>Part D &mdash; AI workflow + UI/UX thinking</h2>
+<p><span class="part-label">Goal:</span> Show how you specify work for (and with) AI-assisted tools, disclose usage honestly, and think about the user&mdash;not only whether code runs.</p>
+
+<h3>D1 &mdash; Feature specification (<code>SPEC.md</code>, required)</h3>
+<p>Write a short specification for <strong>one</strong> concrete improvement on top of the Part A Property/Project API. Pick <strong>one</strong> of these (or an equivalent of similar size):</p>
+<ul>
+  <li>Filter <code>GET /api/properties</code> by <code>status</code> (and optionally combine with <code>project_id</code>).</li>
+  <li>Simple pagination on <code>GET /api/properties</code> (e.g. <code>page</code> / <code>per_page</code> with a clear response shape).</li>
+  <li>Stricter create/update validation rules (allowed statuses, price constraints, unique label per project) with clear 422 behaviour.</li>
+</ul>
+<p><code>SPEC.md</code> should include at least:</p>
+<ul>
+  <li><strong>Goal</strong> &mdash; what problem this solves for an API consumer or internal user.</li>
+  <li><strong>Acceptance criteria</strong> &mdash; numbered, testable bullets.</li>
+  <li><strong>API / behaviour notes</strong> &mdash; routes, query params, request/response shape, status codes.</li>
+  <li><strong>Out of scope</strong> &mdash; what you are deliberately not doing.</li>
+  <li><strong>How you would test</strong> &mdash; e.g. curl examples or manual checks.</li>
+</ul>
+<p><strong>Implementing the SPEC in Laravel is optional</strong> for this take-home. A clear, realistic SPEC scores well on its own. If you do implement it, note that in <code>AI_DISCLOSURE.md</code> and keep the change small.</p>
+
+<h3>D2 &mdash; AI disclosure (<code>AI_DISCLOSURE.md</code>, required)</h3>
+<p>Even if you used little or no AI, say so explicitly. If you used AI on any part, include:</p>
+<ul>
+  <li>Tools used (name/version if known).</li>
+  <li>Which parts (A / B / C / D) and roughly what for (scaffold, SQL draft, refactor, explanation, etc.).</li>
+  <li>Three to six short bullets: what you asked for, what you kept, what you changed or rejected.</li>
+  <li>How you verified the result (migrate/seed, curl, SQL client, reading diffs, etc.).</li>
+  <li>Any risk or mistake you caught (wrong validation, insecure pattern, invented API, incorrect SQL, etc.).</li>
+</ul>
+<p>You may put this content in the root <code>README.md</code> instead of a separate file, as long as it is easy to find (e.g. a heading <code>## AI disclosure</code>).</p>
+
+<h3>D3 &mdash; Optional project rules for AI</h3>
+<p>Optional but welcome: add <code>AGENTS.md</code> and/or <code>.cursor/rules/</code> (or equivalent) with conventions you would want an AI assistant to follow for this assessment project&mdash;for example Laravel/PHP style, prefer Form Requests, never invent secrets, keep JSON envelopes consistent, and ask before expanding scope. Candidates without Cursor are not disadvantaged; this is a plus signal only.</p>
+
+<h3>D4 &mdash; UI/UX / product thinking (<code>ux_improvements.md</code>, required)</h3>
+<p><span class="part-label">Scenario (fictional):</span> Business Partners log into a portal and open a page titled <strong>&ldquo;Partner properties&rdquo;</strong>. Today it shows one dense HTML table of every property linked to that partner: columns for label, project name, status (raw strings like <code>available</code> / <code>reserved</code> / <code>sold</code>), and price. There is no search, no status filter, and no indication of what the partner should do next. Status values are easy to misread in a long list. On mobile the table scrolls sideways and several columns disappear without explanation. Partners often ask support: <em>&ldquo;Which of my units are still available?&rdquo;</em> and <em>&ldquo;Why does this page feel unfinished?&rdquo;</em></p>
+<p><strong>Your task:</strong> Propose <strong>exactly two</strong> improvements. For each improvement, briefly cover:</p>
+<ol>
+  <li>The <strong>user problem</strong> (who is hurt and how).</li>
+  <li>Your <strong>proposed change</strong> (what you would change on the screen or workflow).</li>
+  <li><strong>Trade-offs</strong> (effort, risk to existing behaviour, what you would not change yet).</li>
+</ol>
+<p>An ASCII sketch or short wireframe notes are welcome but not required. Keep the whole write-up roughly <strong>half a page to one page</strong>. Judge yourself on reasoning and user benefit, not visual polish.</p>
+
+<h3>Deliverables (Part D)</h3>
+<ul>
+  <li><code>part_d/SPEC.md</code> (required).</li>
+  <li><code>part_d/AI_DISCLOSURE.md</code> or equivalent section in root <code>README.md</code> (required).</li>
+  <li><code>part_d/ux_improvements.md</code> (required).</li>
+  <li>Optional: <code>AGENTS.md</code> and/or <code>.cursor/rules/</code>.</li>
+</ul>
+
+<h2>How to submit</h2>
+<div class="box">
+  <ul>
+    <li>Package everything in a <strong>single ZIP</strong> named <code>YourName_BWP_TechAssessment.zip</code>, or share a <strong>private Git repository</strong> (GitHub/GitLab/Bitbucket) with a clear README at the root. Follow the <strong>Suggested submission layout</strong> above (or document any deliberate changes in your README).</li>
+    <li>Include a root <strong>README.md</strong> with: your name, date, time spent (approximate), Laravel/PHP version for Part A, AI tools used (or &ldquo;none&rdquo;), and any assumptions or incomplete areas.</li>
+    <li>Do <strong>not</strong> commit <code>.env</code> with real secrets; use <code>.env.example</code> only.</li>
+    <li>Send the ZIP or repo link to the contact provided by HR by the agreed deadline.</li>
+  </ul>
+</div>
+
+<footer>
+  Blue Wealth Property &mdash; Software Engineer technical assessment &mdash; For candidate use only.<br>
+  Internal reference: hiring Stage 3 take-home (Parts A&ndash;D) &mdash; November 2026 pack, Version 2 (written Part C; AI + UI/UX Part D; no JavaScript or SQL exercise).
+</footer>
+
+</body>
+</html>
